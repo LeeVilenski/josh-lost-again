@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <!-- Keep the surprise: ask search engines not to index this site -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1d2433" />
+    <title>Josh Lost His…</title>
+    <link rel="icon" href="/assets/josh-portrait.svg" type="image/svg+xml" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #1d2433; overflow: hidden; }
+      #game { width: 100vw; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; }
+      canvas { touch-action: none; }
+      #rotate { display: none; position: fixed; left: 0; right: 0; bottom: 18px; text-align: center;
+        font: bold 15px "Trebuchet MS", system-ui, sans-serif; color: #c9cfe0; pointer-events: none; }
+      @media (orientation: portrait) and (pointer: coarse) { #rotate { display: block; } }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="rotate">↻ Turn your phone sideways. Josh needs the room.</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "id": "level01",
+  "number": 1,
+  "item": "phone",
+  "title": "Josh lost his PHONE",
+  "room": "Josh's living room",
+  "dark": true,
+  "intro": [
+    "How did I lose it again?",
+    "Bulb's gone in the living room, and now I can't find my phone either.",
+    "I literally had it a second ago..."
+  ],
+  "hiddenIn": "josh",
+  "parTimeSec": 30,
+  "maxWrongSearches": 3,
+  "spawn": { "x": 480, "y": 520 },
+  "selfSearchLine": "Pat down... front pocket: empty.",
+  "foundCaption": "It was in your HAND, Josh.\nYou were using it as a torch.\nTo look for it.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... MUCH warmer. You could reach out and touch it.",
+    "It's in your hand, Josh. Tap Josh. Or press F."
+  ],
+  "furniture": [
+    { "id": "rug", "type": "rug", "x": 380, "y": 330, "w": 300, "h": 170 },
+    { "id": "tv", "type": "tv", "name": "the telly", "x": 380, "y": 180, "w": 210, "h": 40,
+      "lines": ["Behind the telly. Cables. So many cables. No phone."] },
+    { "id": "table", "type": "table", "name": "the coffee table", "x": 380, "y": 300, "w": 160, "h": 64,
+      "lines": ["Coffee table: a mug of cold tea and a takeaway menu. No phone."] },
+    { "id": "sofa", "type": "sofa", "name": "the sofa", "x": 380, "y": 445, "w": 260, "h": 70,
+      "lines": ["Down the back of the sofa: 43p, half a crisp and a remote that isn't even yours."] },
+    { "id": "armchair", "type": "armchair", "name": "the armchair", "x": 640, "y": 330, "w": 100, "h": 70,
+      "lines": ["Under the cushion: one sock. Doesn't match the other one you lost."] },
+    { "id": "bookshelf", "type": "bookshelf", "name": "the bookshelf", "x": 120, "y": 188, "w": 150, "h": 44,
+      "lines": ["Bookshelf. 'How To Be Organised'. Still in the cellophane."] },
+    { "id": "plant", "type": "plant", "name": "the plant", "x": 640, "y": 188, "w": 40, "h": 28,
+      "lines": ["The pot plant. It's not in there. The plant would like some water though."] },
+    { "id": "bin", "type": "bin", "name": "the bin", "x": 720, "y": 190, "w": 40, "h": 26,
+      "lines": ["The bin. Pizza box. No phone. Bit grim, Josh."] },
+    { "id": "fridge", "type": "fridge", "name": "the fridge", "x": 880, "y": 200, "w": 76, "h": 56,
+      "lines": ["Milk, cheese, a lonely lime. No phone. (Remember this fridge for later.)"] },
+    { "id": "counter", "type": "counter", "name": "the kitchen counter", "x": 850, "y": 360, "w": 150, "h": 60,
+      "lines": ["Kitchen counter. Toaster's warm. Phone isn't in it, thankfully."] },
+    { "id": "coat", "type": "coatrack", "name": "the coat", "x": 120, "y": 560, "w": 40, "h": 20,
+      "lines": ["Coat pockets: receipts, a Werther's Original and a car key that isn't for your car."] }
+  ]
+}
