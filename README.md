@@ -35,7 +35,7 @@ Every push to `main` redeploys. Pull requests get preview URLs.
 
 See [docs/LEVELS.md](docs/LEVELS.md). Each level is a single JSON file. Levels unlock in order; add `?unlock` to the URL to open them all.
 
-The card at the end is in `src/finale.json`: add everyone's names to `from`.
+The card at the end is in `src/finale.json`: it's signed "Love from Ed" (`from`).
 
 ## Tech
 

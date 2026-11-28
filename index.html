@@ -2,7 +2,12 @@
 <html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <!-- "Add to Home Screen" opens it fullscreen, landscape (also the only way to hide the bar on iPhone) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <!-- Keep the surprise: ask search engines not to index this site -->
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#1d2433" />
@@ -10,7 +15,7 @@
     <link rel="icon" href="/assets/josh-portrait.svg" type="image/svg+xml" />
     <style>
       html, body { margin: 0; height: 100%; background: #1d2433; overflow: hidden; }
-      #game { width: 100vw; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; }
+      #game { background: #1d2433; width: 100vw; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; }
       canvas { touch-action: none; }
       #rotate { display: none; position: fixed; left: 0; right: 0; bottom: 18px; text-align: center;
         font: bold 15px "Trebuchet MS", system-ui, sans-serif; color: #c9cfe0; pointer-events: none; }

@@ -1,0 +1,10 @@
+{
+  "name": "Josh Lost His…",
+  "short_name": "Josh Lost",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1d2433",
+  "theme_color": "#1d2433",
+  "icons": [{ "src": "/assets/josh-portrait.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

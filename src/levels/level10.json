@@ -9,14 +9,14 @@
   "joshSpot": { "x": 28, "y": 86 },
   "intro": [
     "How did I lose it again?",
-    "The lads said they'd got me something. A card, apparently.",
+    "Ed said there's a card for me. Somewhere. Can't find it anywhere.",
     "And everyone keeps laughing whenever I turn round. Weird."
   ],
   "hiddenIn": "josh",
   "parTimeSec": 40,
   "maxWrongSearches": 4,
   "spawn": { "x": 300, "y": 540 },
-  "foundCaption": "It's been taped to your BACK, Josh.\nAll night.\nEveryone's signed it. You just weren't looking.",
+  "foundCaption": "It's been taped to your BACK, Josh.\nAll night.\nEveryone's read it except you.",
   "hints": [
     "Have you tried the obvious places?",
     "Warmer... Everyone BEHIND you can see it.",
