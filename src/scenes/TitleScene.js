@@ -4,6 +4,7 @@ import { text, button, stars } from '../lib/ui.js';
 import { LEVELS } from '../levels/index.js';
 import { getLevelRecord, isUnlocked } from '../lib/save.js';
 import { isMuted, toggleMuted } from '../lib/sfx.js';
+import { fullscreenAvailable, toggleFullscreen } from '../lib/fullscreen.js';
 
 const ROTATING = ['PHONE', 'KEYS', 'GLASSES', 'WALLET', 'CAR', 'PASSPORT', 'DIGNITY?'];
 
@@ -62,10 +63,22 @@ export default class TitleScene extends Phaser.Scene {
     text(this, 660, 584, 'Arrows / WASD or tap to move · E or tap to search\nF or tap Josh to pat yourself down · H for a hint · M mute', 14, { color: '#8a91a8', bold: false });
 
     const muteLabel = () => (isMuted() ? 'Sound: off' : 'Sound: on');
-    const mute = button(this, 200, 590, muteLabel(), () => {
+    const hasFs = fullscreenAvailable(this.game);
+    const mute = button(this, hasFs ? 122 : 200, 590, muteLabel(), () => {
       toggleMuted();
       mute.list[2].setText(muteLabel());
-    }, { width: 150, height: 40, size: 16, fill: 0x55596a });
+    }, { width: 140, height: 40, size: 16, fill: 0x55596a });
+    if (hasFs) {
+      const fsLabel = () => (this.scale.isFullscreen ? 'Exit full screen' : 'Full screen');
+      const fs = button(this, 290, 590, fsLabel(), () => toggleFullscreen(this.game), { width: 170, height: 40, size: 16, fill: 0x5b6ea8 });
+      const update = () => fs.list[2].setText(fsLabel());
+      this.scale.on('enterfullscreen', update);
+      this.scale.on('leavefullscreen', update);
+      this.events.once('shutdown', () => {
+        this.scale.off('enterfullscreen', update);
+        this.scale.off('leavefullscreen', update);
+      });
+    }
     this.input.keyboard.on('keydown-M', () => {
       toggleMuted();
       mute.list[2].setText(muteLabel());
