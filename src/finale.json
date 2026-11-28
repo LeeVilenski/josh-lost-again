@@ -1,5 +1,5 @@
 {
-  "_comment": "The card Josh finds at the end of level 10. Edit the message and 'from' is who signs it: shown as 'Love from ...'.",
+  "_comment": "The card Josh finds at the end of level 10. 'message' is the text; 'from' is who signs it (shown as 'Love from ...').",
   "front": "For Josh",
   "message": "Josh,\n\nYou've lost your phone (twice), your keys, your glasses, your wallet, your sunglasses, a backpack you were WEARING, your car and your passport.\n\nBut you've never once lost a mate.\n\nCheers for being a legend. Now put this card somewhere safe.\n(Not the fridge.)",
   "from": ["Ed"]
