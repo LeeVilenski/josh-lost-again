@@ -3,6 +3,7 @@ import { WIDTH, HEIGHT, COLORS } from '../lib/theme.js';
 import { text, button } from '../lib/ui.js';
 import { sfx } from '../lib/sfx.js';
 import finale from '../finale.json';
+import { fullRect, centreStage } from '../lib/layout.js';
 
 /** After the last level: an envelope, then a card from the mates. Text lives in src/finale.json. */
 export default class FinaleScene extends Phaser.Scene {
@@ -12,7 +13,8 @@ export default class FinaleScene extends Phaser.Scene {
 
   create() {
     this.cameras.main.fadeIn(300);
-    this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x2e2648);
+    centreStage(this, 0x2e2648);
+    fullRect(this, 0x2e2648);
     this.opened = false;
 
     // envelope

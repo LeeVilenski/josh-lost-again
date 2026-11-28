@@ -15,7 +15,7 @@ const game = new Phaser.Game({
   width: WIDTH,
   height: HEIGHT,
   backgroundColor: COLORS.bg,
-  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, fullscreenTarget: 'game' },
+  scale: { mode: Phaser.Scale.EXPAND, autoCenter: Phaser.Scale.CENTER_BOTH, fullscreenTarget: 'game' },
   physics: { default: 'arcade', arcade: { debug: false } },
   input: { activePointers: 2 },
   scene: [BootScene, TitleScene, IntroScene, RoomScene, ResultsScene, FinaleScene],
