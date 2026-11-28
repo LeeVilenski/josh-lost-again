@@ -61,15 +61,17 @@ Best stars and times are saved in the player's browser (localStorage).
 | # | Lost item | Where it actually is | Room | Status |
 |---|---|---|---|---|
 | 1 | Phone | In his hand, using it as a torch to look for it (the bulb's gone) | Living room | ✅ Built |
-| 2 | Glasses | On his head | Bedroom | Planned |
-| 3 | Keys | Still in the front door lock | Hallway | Planned |
-| 4 | Wallet | In the fridge next to the milk (the fridge is set up in Level 1) | Kitchen | Planned |
-| 5 | Sunglasses | On his face (the aviators) | Garden | Planned |
-| 6 | Backpack | He's wearing it | Train station | Planned |
-| 7 | Car | Car park: it's the one with the engine running | Car park | Planned |
-| 8 | Passport | Thailand temple: in the pouch round his neck | Temple | Planned |
-| 9 | Phone (again) | He's on a call on it | Pub | Planned |
-| 10 | Finale: "his present" | A card from the lads | Party | Planned |
+| 2 | Glasses | On his head | Bedroom | ✅ Built |
+| 3 | Keys | Still in the front door lock | Hallway | ✅ Built |
+| 4 | Wallet | In the fridge next to the milk (the fridge is set up in Level 1) | Kitchen | ✅ Built |
+| 5 | Sunglasses | On his face (the aviators) | Garden | ✅ Built |
+| 6 | Backpack | He's wearing it | Train station | ✅ Built |
+| 7 | Car | Car park: it's the one with the engine running | Car park | ✅ Built |
+| 8 | Passport | Thailand temple: in the pouch round his neck | Temple | ✅ Built |
+| 9 | Phone (again) | He's on a call on it | Pub | ✅ Built |
+| 10 | Finale: "his present" | A card from the lads, taped to his back all night | Party | ✅ Built |
+
+Levels unlock one at a time. Finishing Level 10 opens the card from the mates (text in `src/finale.json`). Add `?unlock` to the URL to open every level for testing.
 
 Ideas from real life beat made-up ones. Add Josh's actual lost-item stories here as they come up.
 
@@ -81,17 +83,20 @@ Ideas from real life beat made-up ones. Add Josh's actual lost-item stories here
 - **Hosting**: Vercel, auto-deploying from this GitHub repo (framework preset: Vite, output `dist`).
 - **Levels are data**: one JSON file per level in `src/levels/` (see `docs/LEVELS.md`). Adding a level means writing a JSON file and adding it to `src/levels/index.js`.
 - **Art**:
-  - Josh is two hand-written SVGs in `public/assets/`: in-game sprite and intro portrait.
-  - Furniture is drawn in code (`src/lib/furniture.js`) so new rooms need no image files.
-- **Scenes**: Boot → Title → Intro → Room → Results.
+  - The intro portrait is a hand-written SVG in `public/assets/`.
+  - The in-game Josh is built as SVG in code (`src/lib/josh-art.js`), so each level can change his look (glasses on head, big backpack, passport pouch, phone at his ear, card on his back).
+  - Furniture (`src/lib/furniture.js`) and room backgrounds (`src/lib/rooms.js`) are drawn in code, so new rooms need no image files.
+- **Sound**: synthesised in the browser with the Web Audio API (`src/lib/sfx.js`): rummage, ding, fanfare, sad trombone on hints. No audio files, so no licences to track. Mute with M or the Sound button (remembered).
+- **Scenes**: Boot → Title → Intro → Room → Results → (after the last level) Finale.
 
 ```
 src/
   main.js              Phaser config
-  scenes/              Boot, Title, Intro, Room (gameplay), Results
-  levels/              level01.json, index.js (level list)
-  lib/                 furniture drawing, UI helpers, save, theme
-public/assets/         josh.svg, josh-portrait.svg
+  scenes/              Boot, Title, Intro, Room (gameplay), Results, Finale
+  levels/              level01–10.json, index.js (level list)
+  lib/                 furniture, rooms, josh-art, sfx, UI helpers, save, theme
+  finale.json          the card from the mates
+public/assets/         josh-portrait.svg
 ```
 
 ## Keeping the surprise
@@ -109,14 +114,17 @@ public/assets/         josh.svg, josh-portrait.svg
 2. ✅ **Core loop**: movement, walls, searching, finding the item
 3. ✅ **Level system**: intro + title card, timer, stars, hints, results, saved progress
 4. ✅ **Level 1**: phone in his hand
-5. ⬜ **More furniture types** for new rooms: bed, wardrobe, door, car, temple bits, etc.
-6. ⬜ **Levels 2–10**
-7. ⬜ **Item-on-Josh variants**: sprite changes per level (glasses on head, backpack on, sunglasses on face)
-8. ⬜ **Sound**: free CC0 sound effects (rummage, ding, sad trombone on hints)
-9. ⬜ **Polish**: phone testing, finale screen with a message from the mates
+5. ✅ **More furniture types**: 40+ types across 10 room styles
+6. ✅ **Levels 2–10**
+7. ✅ **Item-on-Josh variants**: sprite changes per level
+8. ✅ **Sound**: synthesised in code instead of CC0 files (same effects, nothing to download or credit)
+9. ✅ **Polish**: level unlocking, finale card, phone-sized test in a mobile browser emulator
+10. ⬜ **Real-phone check**: play it through on an actual phone before sharing the link
+11. ⬜ **Personalise**: real lost-item stories, names on the finale card (`src/finale.json`)
 
 ## Still to decide
 
-- Real stories of things Josh has lost, and where they turned up
-- Do mates appear in the finale card or as cameos?
-- Is there a deadline, like a birthday?
+- Real stories of things Josh has lost, and where they turned up (swap them into the level lines)
+- Who signs the finale card? It currently says "Love from The lads x": edit `from` in `src/finale.json`
+- Do mates appear as cameos? (Not built: no other characters yet)
+- Is there a deadline, like a birthday? If so, the party banner and card can say "Happy birthday"

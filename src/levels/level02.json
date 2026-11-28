@@ -1,0 +1,46 @@
+{
+  "id": "level02",
+  "number": 2,
+  "item": "glasses",
+  "title": "Josh lost his GLASSES",
+  "room": "Josh's bedroom",
+  "roomStyle": "bedroom",
+  "look": { "hand": "down", "face": "none", "head": "specs" },
+  "joshSpot": { "x": 60, "y": 16 },
+  "intro": [
+    "How did I lose it again?",
+    "My glasses. I can't find my glasses.",
+    "Which is tricky, because I can't really see without them."
+  ],
+  "hiddenIn": "josh",
+  "parTimeSec": 30,
+  "maxWrongSearches": 3,
+  "spawn": { "x": 480, "y": 520 },
+  "foundCaption": "They were on your HEAD, Josh.\nPushed up. Like a headband.\nThe entire time.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... You're thinking about this too hard. Literally.",
+    "They're on top of your HEAD, Josh. Tap Josh. Or press F."
+  ],
+  "furniture": [
+    { "id": "rug", "type": "rug", "color": "#6f8fc4", "x": 480, "y": 420, "w": 280, "h": 140 },
+    { "id": "bed", "type": "bed", "name": "the bed", "x": 480, "y": 252, "w": 200, "h": 136,
+      "lines": ["Under the duvet: crumbs, a charger and one AirPod. Not your glasses.", "Under the pillow: a tooth fairy IOU from 1998. No glasses."] },
+    { "id": "bedside-l", "type": "bedside", "name": "the bedside table", "x": 336, "y": 194, "w": 52, "h": 30,
+      "lines": ["Bedside drawer: lip balm, three lip balms, a fourth lip balm. No glasses."] },
+    { "id": "bedside-r", "type": "bedside", "name": "the other bedside table", "x": 624, "y": 194, "w": 52, "h": 30,
+      "lines": ["A glass of water from last Tuesday. Glass. Not glasses."] },
+    { "id": "wardrobe", "type": "wardrobe", "name": "the wardrobe", "x": 120, "y": 196, "w": 132, "h": 50,
+      "lines": ["The wardrobe. Eleven sage t-shirts. All identical. No glasses."] },
+    { "id": "dresser", "type": "dresser", "name": "the chest of drawers", "x": 810, "y": 194, "w": 130, "h": 40,
+      "lines": ["You look in the mirror. Something's off but you can't put your finger on it."] },
+    { "id": "plant", "type": "plant", "name": "the plant", "x": 700, "y": 190, "w": 40, "h": 28,
+      "lines": ["The plant. It's plastic, Josh. You've been watering a plastic plant."] },
+    { "id": "desk", "type": "desk", "name": "the desk", "x": 820, "y": 420, "w": 140, "h": 56,
+      "lines": ["Desk: the laptop, a cold coffee and a sticky note that just says 'GLASSES?'"] },
+    { "id": "laundry", "type": "laundry", "name": "the laundry basket", "x": 120, "y": 430, "w": 56, "h": 40,
+      "lines": ["The laundry basket. It smells like a five-a-side changing room. No glasses."] },
+    { "id": "bin", "type": "bin", "name": "the bin", "x": 900, "y": 566, "w": 40, "h": 26,
+      "lines": ["The bin. Tissues and a receipt for... another pair of glasses. Interesting."] }
+  ]
+}

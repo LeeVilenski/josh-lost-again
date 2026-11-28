@@ -1,8 +1,9 @@
 import Phaser from 'phaser';
 import { WIDTH, HEIGHT, COLORS } from '../lib/theme.js';
 import { text, button, stars } from '../lib/ui.js';
-import { LEVELS, COMING_SOON } from '../levels/index.js';
-import { getLevelRecord } from '../lib/save.js';
+import { LEVELS } from '../levels/index.js';
+import { getLevelRecord, isUnlocked } from '../lib/save.js';
+import { isMuted, toggleMuted } from '../lib/sfx.js';
 
 const ROTATING = ['PHONE', 'KEYS', 'GLASSES', 'WALLET', 'CAR', 'PASSPORT', 'DIGNITY?'];
 
@@ -19,11 +20,11 @@ export default class TitleScene extends Phaser.Scene {
       g.fillStyle(0xffffff, 0.03).fillCircle(Phaser.Math.Between(0, WIDTH), Phaser.Math.Between(0, HEIGHT), Phaser.Math.Between(30, 110));
     }
 
-    const portrait = this.add.image(230, 360, 'josh-portrait').setScale(1.05);
+    const portrait = this.add.image(200, 340, 'josh-portrait').setScale(0.95);
     this.tweens.add({ targets: portrait, angle: { from: -2, to: 2 }, yoyo: true, repeat: -1, duration: 1800, ease: 'Sine.inOut' });
 
-    text(this, 660, 110, 'JOSH LOST HIS…', 56, { stroke: '#000000', strokeThickness: 8 });
-    const word = text(this, 660, 190, ROTATING[0], 64, { color: COLORS.goldText, stroke: '#000000', strokeThickness: 8 });
+    text(this, 660, 70, 'JOSH LOST HIS…', 52, { stroke: '#000000', strokeThickness: 8 });
+    const word = text(this, 660, 140, ROTATING[0], 58, { color: COLORS.goldText, stroke: '#000000', strokeThickness: 8 });
     let i = 0;
     this.time.addEvent({
       delay: 1100,
@@ -37,19 +38,43 @@ export default class TitleScene extends Phaser.Scene {
       },
     });
 
-    // Level list
-    text(this, 660, 262, 'Choose a level', 22, { color: '#c9cfe0' });
+    // Level grid: 2 columns x 5 rows. Levels unlock in order.
+    text(this, 660, 210, 'Choose a level', 20, { color: '#c9cfe0' });
     LEVELS.forEach((lvl, idx) => {
-      const y = 320 + idx * 74;
+      const col = Math.floor(idx / 5);
+      const row = idx % 5;
+      const bx = 515 + col * 270;
+      const y = 262 + row * 62;
       const rec = getLevelRecord(lvl.id);
-      button(this, 620, y, `${lvl.number}. ${lvl.item.toUpperCase()}`, () => this.scene.start('Intro', { levelIndex: idx }), { width: 300 });
-      stars(this, 830, y, rec?.stars ?? 0, 24, 28);
+      const open = isUnlocked(LEVELS, idx);
+      const isFinale = idx === LEVELS.length - 1;
+      const label = open ? `${lvl.number}. ${lvl.item.toUpperCase()}` : `${lvl.number}. ${isFinale ? '???' : 'LOCKED'}`;
+      button(this, bx, y, label, () => this.start(idx), {
+        width: 190, height: 48, size: 18, disabled: !open,
+        fill: isFinale ? 0x8c5aa8 : COLORS.accent,
+      });
+      stars(this, bx + 130, y, rec?.stars ?? 0, 18, 20);
     });
-    const soonY = 320 + LEVELS.length * 74 - 8;
-    text(this, 660, soonY, `Coming soon: ${COMING_SOON.slice(0, 5).join(' · ')}…`, 16, { color: '#8a91a8', wrap: 420 });
+    // Enter starts the first level not finished yet
+    const next = LEVELS.findIndex((l, idx) => isUnlocked(LEVELS, idx) && !getLevelRecord(l.id));
+    this.firstToPlay = next === -1 ? 0 : next;
 
-    text(this, 660, 560, 'Arrows / WASD or tap to move · E or tap to search\nF or tap Josh to pat yourself down · H for a hint', 15, { color: '#8a91a8', bold: false });
+    text(this, 660, 584, 'Arrows / WASD or tap to move · E or tap to search\nF or tap Josh to pat yourself down · H for a hint · M mute', 14, { color: '#8a91a8', bold: false });
 
-    this.input.keyboard.once('keydown-ENTER', () => this.scene.start('Intro', { levelIndex: 0 }));
+    const muteLabel = () => (isMuted() ? 'Sound: off' : 'Sound: on');
+    const mute = button(this, 200, 590, muteLabel(), () => {
+      toggleMuted();
+      mute.list[2].setText(muteLabel());
+    }, { width: 150, height: 40, size: 16, fill: 0x55596a });
+    this.input.keyboard.on('keydown-M', () => {
+      toggleMuted();
+      mute.list[2].setText(muteLabel());
+    });
+
+    this.input.keyboard.once('keydown-ENTER', () => this.start(this.firstToPlay));
+  }
+
+  start(levelIndex) {
+    this.scene.start('Intro', { levelIndex });
   }
 }

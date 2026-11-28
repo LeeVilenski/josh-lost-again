@@ -21,6 +21,15 @@ export function getLevelRecord(levelId) {
   return read().levels[levelId] || null;
 }
 
+/** Add ?unlock to the URL to open every level (handy for testing). */
+const UNLOCK_ALL = typeof location !== 'undefined' && new URLSearchParams(location.search).has('unlock');
+
+/** Levels open one at a time: a level unlocks once the one before it has been finished. */
+export function isUnlocked(levels, index) {
+  if (index === 0 || UNLOCK_ALL) return true;
+  return !!getLevelRecord(levels[index - 1].id);
+}
+
 /** Saves a result if it beats the existing one. Returns { newBestStars, newBestTime }. */
 export function saveResult(levelId, stars, timeMs) {
   const data = read();

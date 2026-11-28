@@ -1,0 +1,45 @@
+{
+  "id": "level04",
+  "number": 4,
+  "item": "wallet",
+  "title": "Josh lost his WALLET",
+  "room": "The kitchen",
+  "roomStyle": "kitchen",
+  "look": { "hand": "down" },
+  "intro": [
+    "How did I lose it again?",
+    "Popped out for milk this morning. Now my wallet's gone.",
+    "I definitely put the milk away though. Nailed that bit."
+  ],
+  "hiddenIn": "fridge",
+  "parTimeSec": 35,
+  "maxWrongSearches": 4,
+  "spawn": { "x": 700, "y": 520 },
+  "selfSearchLine": "Pat down... back pocket: empty. Front pockets: empty. Dignity: also empty.",
+  "foundCaption": "It was in the FRIDGE, Josh.\nNext to the milk. Nicely chilled.\nYou put the milk away. And then the wallet.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... well, colder, actually. MUCH colder.",
+    "It's in the FRIDGE, Josh. Next to the milk. Remember the fridge?"
+  ],
+  "furniture": [
+    { "id": "fridge", "type": "fridge", "name": "the fridge", "x": 862, "y": 200, "w": 76, "h": 56,
+      "lines": ["The fridge."] },
+    { "id": "cupboard", "type": "cupboard", "name": "the cupboard", "x": 128, "y": 196, "w": 120, "h": 50,
+      "lines": ["The cupboard. Four jars of peanut butter, all open. No wallet."] },
+    { "id": "washer", "type": "washer", "name": "the washing machine", "x": 232, "y": 194, "w": 70, "h": 46,
+      "lines": ["The washing machine. Your bank card went through it last month. Not today though."] },
+    { "id": "sink", "type": "sink", "name": "the sink", "x": 360, "y": 194, "w": 150, "h": 46,
+      "lines": ["The washing up. A WEEK of washing up. No wallet. Bit of a state, Josh."] },
+    { "id": "counter", "type": "counter", "name": "the counter", "x": 522, "y": 194, "w": 160, "h": 46,
+      "lines": ["Kitchen counter. Toaster, kettle, crumbs. The wallet isn't in the toaster. Good."] },
+    { "id": "oven", "type": "oven", "name": "the oven", "x": 680, "y": 194, "w": 90, "h": 46,
+      "lines": ["The oven. Half a pizza from Friday. It's not a wallet. Probably safe to eat?"] },
+    { "id": "dining", "type": "dining", "name": "the kitchen table", "x": 400, "y": 430, "w": 190, "h": 86,
+      "lines": ["The table. A fruit bowl, a cereal box and the post. No wallet."] },
+    { "id": "bin", "type": "bin", "name": "the bin", "x": 900, "y": 440, "w": 40, "h": 26,
+      "lines": ["The bin. Milk carton... no wait, that's the OLD milk. No wallet."] },
+    { "id": "coat", "type": "coatrack", "name": "the coat", "color": "#4f8a5b", "x": 110, "y": 560, "w": 40, "h": 20,
+      "lines": ["Coat pockets: receipt for milk. Paid by card. So the wallet WAS with you..."] }
+  ]
+}
