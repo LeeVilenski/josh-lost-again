@@ -1,0 +1,47 @@
+{
+  "id": "level03",
+  "number": 3,
+  "item": "keys",
+  "title": "Josh lost his KEYS",
+  "room": "The hallway",
+  "roomStyle": "hallway",
+  "look": { "hand": "down" },
+  "intro": [
+    "How did I lose it again?",
+    "I'm going to be late. Where are my KEYS?",
+    "I literally just got in five minutes ago."
+  ],
+  "hiddenIn": "door",
+  "parTimeSec": 30,
+  "maxWrongSearches": 3,
+  "spawn": { "x": 480, "y": 520 },
+  "selfSearchLine": "Pat down... jeans, jacket, back pocket. A bus ticket from 2019. No keys.",
+  "foundCaption": "They were in the FRONT DOOR, Josh.\nStill in the lock.\nYou've walked past them four times.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... Where do keys usually go? Into a lock, perhaps?",
+    "They're still in the FRONT DOOR, Josh. The big door. At the back."
+  ],
+  "furniture": [
+    { "id": "mat", "type": "mat", "x": 480, "y": 214, "w": 130, "h": 46 },
+    { "id": "rug", "type": "rug", "color": "#8c5aa8", "x": 480, "y": 420, "w": 360, "h": 120 },
+    { "id": "door", "type": "door", "name": "the front door", "keys": true, "x": 480, "y": 168, "w": 100, "h": 18,
+      "lines": ["The front door."] },
+    { "id": "radiator", "type": "radiator", "name": "the radiator", "x": 210, "y": 172, "w": 120, "h": 20,
+      "lines": ["Behind the radiator: dust, a pen and a sock that's now crispy. No keys."] },
+    { "id": "shoerack", "type": "shoerack", "name": "the shoe rack", "x": 340, "y": 192, "w": 110, "h": 34,
+      "lines": ["Inside every shoe. Every single one. Just feet smell."] },
+    { "id": "coat", "type": "coatrack", "name": "the coat", "x": 600, "y": 200, "w": 40, "h": 20,
+      "lines": ["Coat pockets: a Werther's Original and a key... to a padlock you don't own."] },
+    { "id": "console", "type": "console", "name": "the hall table", "x": 760, "y": 194, "w": 140, "h": 40,
+      "lines": ["The key bowl. The one place keys are SUPPOSED to go. Empty, obviously."] },
+    { "id": "mirror", "type": "mirror", "name": "the mirror", "x": 892, "y": 172, "w": 60, "h": 16,
+      "lines": ["You check the mirror. Looking good. Still late. Still no keys."] },
+    { "id": "bench", "type": "bench", "name": "the hall bench", "color": "#6e4a2e", "x": 200, "y": 480, "w": 130, "h": 42,
+      "lines": ["Hall bench: one glove, a hat and a flyer for a gym you joined in January."] },
+    { "id": "umbrella", "type": "umbrella", "name": "the umbrella stand", "x": 780, "y": 520, "w": 40, "h": 30,
+      "lines": ["Three umbrellas, all broken. No keys. Bring one anyway, it's a British summer."] },
+    { "id": "plant", "type": "plant", "name": "the plant", "x": 880, "y": 400, "w": 40, "h": 28,
+      "lines": ["You dig through the soil. The plant looks betrayed."] }
+  ]
+}

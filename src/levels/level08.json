@@ -1,0 +1,44 @@
+{
+  "id": "level08",
+  "number": 8,
+  "item": "passport",
+  "title": "Josh lost his PASSPORT",
+  "room": "A temple in Thailand",
+  "roomStyle": "temple",
+  "look": { "hand": "down", "pouch": true },
+  "joshSpot": { "x": 60, "y": 108 },
+  "intro": [
+    "How did I lose it again?",
+    "Thailand! Amazing. Flight home's tonight... and my passport's gone.",
+    "I put it somewhere really safe. Maybe too safe."
+  ],
+  "hiddenIn": "josh",
+  "parTimeSec": 35,
+  "maxWrongSearches": 3,
+  "spawn": { "x": 520, "y": 540 },
+  "foundCaption": "It's in the pouch round your NECK, Josh.\nThe 'really safe' place.\nYou've been patting it all day.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... It's hanging around. Quite close to your heart.",
+    "It's in the pouch ROUND YOUR NECK, Josh. Tap Josh. Or press F."
+  ],
+  "furniture": [
+    { "id": "buddha", "type": "buddha", "name": "the Buddha statue", "x": 480, "y": 232, "w": 160, "h": 64,
+      "lines": ["You do NOT rummage around a Buddha statue, Josh. Have a word with yourself."] },
+    { "id": "incense", "type": "incense", "name": "the incense pot", "x": 480, "y": 354, "w": 60, "h": 34,
+      "lines": ["The incense pot. Your eyes are watering. No passport. Lovely smell though."] },
+    { "id": "bell", "type": "bell", "name": "the temple bell", "x": 140, "y": 226, "w": 90, "h": 44,
+      "lines": ["You look inside the bell. You bump it. BONNNG. Everyone is looking at you now."] },
+    { "id": "lantern-l", "type": "lantern", "name": "the stone lantern", "x": 300, "y": 198, "w": 44, "h": 30,
+      "lines": ["Stone lantern. A gecko lives here. He has no passport either."] },
+    { "id": "lantern-r", "type": "lantern", "x": 660, "y": 198, "w": 44, "h": 30 },
+    { "id": "elephant", "type": "elephant", "name": "the elephant statue", "x": 820, "y": 232, "w": 110, "h": 56,
+      "lines": ["The elephant statue. Lovely. Not a passport holder, sadly."] },
+    { "id": "offering", "type": "offering", "name": "the offering table", "x": 300, "y": 430, "w": 120, "h": 46,
+      "lines": ["Fruit, flowers and coins. Taking anything from here is VERY bad karma, Josh."] },
+    { "id": "stall", "type": "stall", "name": "the souvenir stall", "x": 790, "y": 470, "w": 170, "h": 64,
+      "lines": ["The stall lady sells you elephant trousers. You didn't need them. Still no passport."] },
+    { "id": "shoes", "type": "shoes", "name": "the shoe pile", "x": 140, "y": 552, "w": 110, "h": 34,
+      "lines": ["Shoes off at the temple. Forty pairs of flip-flops. Which ones are yours? Who knows."] }
+  ]
+}

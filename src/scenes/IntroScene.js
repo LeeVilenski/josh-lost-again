@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { WIDTH, HEIGHT, COLORS } from '../lib/theme.js';
 import { text, speechBubble } from '../lib/ui.js';
 import { LEVELS } from '../levels/index.js';
+import { sfx } from '../lib/sfx.js';
 
 /** Josh asks "How did I lose it again?", then the title card for the level. */
 export default class IntroScene extends Phaser.Scene {
@@ -13,6 +14,9 @@ export default class IntroScene extends Phaser.Scene {
     this.levelIndex = data.levelIndex ?? 0;
     this.level = LEVELS[this.levelIndex];
     this.lineIdx = 0;
+    // Phaser reuses scene objects, so reset everything from the last visit
+    this.done = false;
+    this.typing = false;
   }
 
   create() {
@@ -46,6 +50,7 @@ export default class IntroScene extends Phaser.Scene {
       repeat: chars.length - 1,
       callback: () => {
         shown += chars[shown.length];
+        if (shown.length % 2) sfx.blip();
         this.bubble?.destroy();
         this.bubble = speechBubble(this, 600, 270, shown, { size: 28, wrap: 440 });
         if (shown.length === chars.length) this.typing = false;
@@ -83,6 +88,7 @@ export default class IntroScene extends Phaser.Scene {
     const t2 = text(this, WIDTH / 2, HEIGHT / 2 + 30, item, 84, { color: COLORS.goldText, stroke: '#000', strokeThickness: 10 }).setDepth(11).setScale(0);
     this.tweens.add({ targets: t1, scale: 1, duration: 300, ease: 'Back.out' });
     this.tweens.add({ targets: t2, scale: 1, duration: 350, delay: 250, ease: 'Back.out' });
+    this.time.delayedCall(250, () => sfx.slam());
     this.cameras.main.shake(200, 0.004, false, null);
     this.time.delayedCall(1900, () => {
       this.cameras.main.fadeOut(250);

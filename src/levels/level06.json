@@ -1,0 +1,44 @@
+{
+  "id": "level06",
+  "number": 6,
+  "item": "backpack",
+  "title": "Josh lost his BACKPACK",
+  "room": "The train station",
+  "roomStyle": "station",
+  "look": { "hand": "down", "backpack": "big" },
+  "joshSpot": { "x": 60, "y": 106 },
+  "intro": [
+    "How did I lose it again?",
+    "Train's in five minutes and my backpack's gone. Everything's in it!",
+    "Also, why is my back so sweaty?"
+  ],
+  "hiddenIn": "josh",
+  "parTimeSec": 30,
+  "maxWrongSearches": 3,
+  "spawn": { "x": 160, "y": 560 },
+  "foundCaption": "You're WEARING it, Josh.\nBoth straps. Fully packed.\nYou've had it on since level one.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... It's closer than you think. It's practically hugging you.",
+    "It's on your BACK, Josh. You're wearing it. Tap Josh. Or press F."
+  ],
+  "furniture": [
+    { "id": "departures", "type": "departures", "name": "the departures board", "x": 760, "y": 164, "w": 220, "h": 12,
+      "lines": ["Departures board: your train is 'On Time'. That's suspicious in itself."] },
+    { "id": "bin", "type": "bin", "name": "the bin", "x": 380, "y": 196, "w": 40, "h": 26,
+      "lines": ["The bin. A half-eaten pasty and a lot of pigeons' opinions. No backpack."] },
+    { "id": "bench-l", "type": "bench", "name": "the bench", "color": "#3e5f8a", "x": 230, "y": 270, "w": 150, "h": 42,
+      "lines": ["The bench. A man asleep under a newspaper. Not your backpack."] },
+    { "id": "bench-r", "type": "bench", "name": "the other bench", "color": "#3e5f8a", "x": 720, "y": 270, "w": 150, "h": 42,
+      "lines": ["Other bench: chewing gum, more chewing gum. No backpack."] },
+    { "id": "pillar", "type": "pillar", "x": 480, "y": 330, "w": 40, "h": 36 },
+    { "id": "ticket", "type": "ticketmachine", "name": "the ticket machine", "x": 90, "y": 400, "w": 60, "h": 42,
+      "lines": ["Ticket machine: 'Card only. Out of order. Have a nice day.'"] },
+    { "id": "vending", "type": "vending", "name": "the vending machine", "x": 870, "y": 410, "w": 76, "h": 48,
+      "lines": ["Vending machine. Your crisps from last week are still stuck in it. No backpack."] },
+    { "id": "kiosk", "type": "kiosk", "name": "the coffee stand", "x": 480, "y": 470, "w": 170, "h": 64,
+      "lines": ["Coffee stand: 'No mate, nobody's handed in a backpack. Flat white?'"] },
+    { "id": "suitcase", "type": "suitcase", "name": "the suitcase", "x": 680, "y": 566, "w": 56, "h": 28,
+      "lines": ["Someone else's suitcase. Please don't touch unattended bags at a station, Josh."] }
+  ]
+}

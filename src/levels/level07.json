@@ -1,0 +1,46 @@
+{
+  "id": "level07",
+  "number": 7,
+  "item": "car",
+  "title": "Josh lost his CAR",
+  "room": "The multi-storey car park",
+  "roomStyle": "carpark",
+  "look": { "hand": "down" },
+  "intro": [
+    "How did I lose it again?",
+    "I parked it right here. Or on level three. Or the other car park.",
+    "I'll know it when I see it. Probably."
+  ],
+  "hiddenIn": "car-yours",
+  "parTimeSec": 35,
+  "maxWrongSearches": 3,
+  "spawn": { "x": 490, "y": 572 },
+  "selfSearchLine": "Pat down... no car in your pockets. You checked though, which is worrying.",
+  "foundCaption": "It was the one with the ENGINE RUNNING, Josh.\nLights on. Keys in.\nIt's been idling for an hour.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... Listen. Can you hear something purring?",
+    "It's the RED one with the engine running, Josh. Follow the smoke."
+  ],
+  "furniture": [
+    { "id": "car-blue", "type": "car", "name": "the blue car", "color": "#5b6ea8", "x": 170, "y": 222, "w": 170, "h": 56,
+      "lines": ["The blue car. There's a baby seat in it. Not yours. You're 'not ready for that'."] },
+    { "id": "car-silver", "type": "car", "name": "the silver car", "color": "#b6bcc6", "x": 400, "y": 222, "w": 170, "h": 56,
+      "lines": ["Silver car. You try the door. An alarm goes off. Walk away casually, Josh."] },
+    { "id": "car-yours", "type": "car", "name": "the red car", "color": "#c0392b", "running": true, "x": 630, "y": 222, "w": 170, "h": 56,
+      "lines": ["The red car."] },
+    { "id": "car-white", "type": "car", "name": "the white car", "color": "#e9e4d4", "x": 852, "y": 222, "w": 150, "h": 56,
+      "lines": ["White car. A dog in the back gives you a look of pure pity."] },
+    { "id": "car-green", "type": "car", "name": "the green car", "color": "#4f8a5b", "x": 300, "y": 472, "w": 170, "h": 56,
+      "lines": ["Green car. Your key does nothing. Neither does shouting at it."] },
+    { "id": "car-yellow", "type": "car", "name": "the yellow car", "color": "#f5c542", "x": 690, "y": 472, "w": 170, "h": 56,
+      "lines": ["The yellow car. You'd never buy a yellow car. Would you? No."] },
+    { "id": "pay", "type": "paymachine", "name": "the pay machine", "x": 890, "y": 364, "w": 50, "h": 34,
+      "lines": ["The pay machine says you owe £38. For WHICH car though?"] },
+    { "id": "trolley", "type": "trolley", "name": "the trolley", "x": 110, "y": 384, "w": 50, "h": 28,
+      "lines": ["A shopping trolley. Somebody's left a single banana in it. No car."] },
+    { "id": "cone", "type": "cone", "name": "the cone", "x": 500, "y": 364, "w": 30, "h": 22,
+      "lines": ["You look under the traffic cone. Of course the car isn't under the cone, Josh."] },
+    { "id": "lamp", "type": "lamppost", "x": 60, "y": 580, "w": 18, "h": 16 }
+  ]
+}

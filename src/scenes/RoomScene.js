@@ -2,14 +2,15 @@ import Phaser from 'phaser';
 import { WIDTH, HEIGHT, COLORS, formatTime } from '../lib/theme.js';
 import { text, button, speechBubble } from '../lib/ui.js';
 import { drawFurniture } from '../lib/furniture.js';
+import { drawRoom, roomExtras, FLOOR_TOP, FLOOR_BOTTOM, WALL_SIDE } from '../lib/rooms.js';
+import { joshKey, TEX_SCALE, HAND_SPOT, JOSH_W, JOSH_H } from '../lib/josh-art.js';
+import { sfx, isMuted, toggleMuted } from '../lib/sfx.js';
 import { LEVELS } from '../levels/index.js';
 
-const FLOOR_TOP = 150;
-const FLOOR_BOTTOM = 616;
-const WALL_SIDE = 26;
 const SPEED = 230;
 const SEARCH_RANGE = 48;
-const JOSH_SCALE = 0.66;
+const JOSH_SCALE = 0.66; // size on screen relative to the 120 x 170 art
+const JOSH_DISPLAY = JOSH_SCALE / TEX_SCALE;
 
 /** Works out the star score. Shared with the HUD so players can see what they'll get. */
 export function calcStars(level, timeMs, wrong, hintsUsed) {
@@ -37,6 +38,13 @@ export default class RoomScene extends Phaser.Scene {
     this.bubble = null;
     this.searchables = [];
     this.lastStars = -1;
+    // Phaser reuses scene objects, so clear anything left over from the last play
+    this.foundAt = undefined;
+    this.leaving = false;
+    this.beam = null;
+    this.arrow = null;
+    this.narration = null;
+    this.slide = null;
   }
 
   create() {
@@ -53,31 +61,8 @@ export default class RoomScene extends Phaser.Scene {
   // ---------- Room ----------
 
   drawRoom() {
-    const g = this.add.graphics().setDepth(0);
-    // floorboards
-    g.fillStyle(0xb98a5e, 1).fillRect(0, FLOOR_TOP, WIDTH, HEIGHT - FLOOR_TOP);
-    g.lineStyle(2, 0x9c7049, 1);
-    for (let y = FLOOR_TOP + 34; y < HEIGHT; y += 34) g.lineBetween(0, y, WIDTH, y);
-    for (let row = 0; row * 34 + FLOOR_TOP < HEIGHT; row++) {
-      for (let x = (row % 2) * 90; x < WIDTH; x += 180) {
-        g.lineBetween(x, FLOOR_TOP + row * 34, x, FLOOR_TOP + row * 34 + 34);
-      }
-    }
-    // back wall + stripes
-    g.fillStyle(0xe9dcc4, 1).fillRect(0, 0, WIDTH, FLOOR_TOP);
-    g.fillStyle(0xdccdb2, 1);
-    for (let x = 0; x < WIDTH; x += 40) g.fillRect(x, 0, 18, FLOOR_TOP);
-    g.fillStyle(0xf6f0e3, 1).fillRect(0, FLOOR_TOP - 12, WIDTH, 12); // skirting
-    // window (night)
-    g.fillStyle(0xf6f0e3, 1).fillRect(520, 44, 84, 76);
-    g.fillStyle(0x1b2340, 1).fillRect(526, 50, 72, 64);
-    g.fillStyle(0xf8f3d0, 1).fillCircle(580, 66, 8);
-    g.fillStyle(0xf6f0e3, 1).fillRect(560, 50, 4, 64).fillRect(526, 80, 72, 4);
-    // side + bottom walls
-    g.fillStyle(0x5a4a3e, 1).fillRect(0, 0, WALL_SIDE, HEIGHT).fillRect(WIDTH - WALL_SIDE, 0, WALL_SIDE, HEIGHT);
-    g.fillRect(0, FLOOR_BOTTOM + 8, WIDTH, HEIGHT);
-    // front door gap
-    g.fillStyle(0x8c6a4e, 1).fillRect(760, FLOOR_BOTTOM + 8, 110, HEIGHT);
+    drawRoom(this, this.level.roomStyle || 'living');
+    roomExtras(this, this.level.roomStyle);
     this.physics.world.setBounds(WALL_SIDE + 4, FLOOR_TOP, WIDTH - (WALL_SIDE + 4) * 2, FLOOR_BOTTOM - FLOOR_TOP);
   }
 
@@ -91,7 +76,8 @@ export default class RoomScene extends Phaser.Scene {
         this.physics.add.existing(z, true);
         this.solids.push(z);
       }
-      if (item.lines?.length) {
+      if (item.running) this.addExhaust(item, graphics);
+      if (item.lines?.length || item.id === this.level.hiddenIn) {
         const s = { item, visual, footprint, graphics, searched: false };
         const hit = this.add.zone(visual.centerX, visual.centerY, visual.width, visual.height).setInteractive({ useHandCursor: true });
         hit.on('pointerdown', () => this.onTapSearchable(s));
@@ -104,6 +90,21 @@ export default class RoomScene extends Phaser.Scene {
     this.ticks = this.add.container(0, 0).setDepth(8003);
   }
 
+  /** A car with its engine running: it shudders and puffs exhaust. */
+  addExhaust(item, graphics) {
+    this.tweens.add({ targets: graphics, y: { from: 0, to: 1.2 }, duration: 60, yoyo: true, repeat: -1 });
+    const ex = item.x - item.w / 2 - 8;
+    const ey = item.y + item.h / 2 - 10;
+    this.time.addEvent({
+      delay: 260,
+      loop: true,
+      callback: () => {
+        const puff = this.add.circle(ex, ey, 5, 0xd9d9de, 0.7).setDepth(item.y + item.h / 2 + 1);
+        this.tweens.add({ targets: puff, x: ex - 8 - Math.random() * 14, y: ey - 40 - Math.random() * 20, radius: 12, alpha: 0, duration: 900, onComplete: () => puff.destroy() });
+      },
+    });
+  }
+
   buildJosh() {
     const { x, y } = this.level.spawn;
     this.feet = this.add.zone(x, y, 34, 14);
@@ -112,13 +113,15 @@ export default class RoomScene extends Phaser.Scene {
     this.physics.add.collider(this.feet, this.solids);
 
     this.shadow = this.add.ellipse(x, y + 4, 52, 14, 0x000000, 0.25);
-    this.josh = this.add.image(x, y + 6, 'josh').setOrigin(0.5, 1).setScale(JOSH_SCALE);
+    this.josh = this.add.image(x, y + 6, joshKey(this.level.look)).setOrigin(0.5, 1).setScale(JOSH_DISPLAY);
     this.josh.setInteractive({ useHandCursor: true });
     this.josh.on('pointerdown', () => this.patDown());
   }
 
   buildDarkness() {
     this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x05070f, 0.42).setDepth(8000);
+    // Only Josh holding his phone up gets a torch beam
+    if ((this.level.look?.hand || 'phone') !== 'phone') return;
     this.beam = this.add.graphics().setDepth(8001).setBlendMode(Phaser.BlendModes.ADD);
   }
 
@@ -128,8 +131,14 @@ export default class RoomScene extends Phaser.Scene {
     const g = this.add.graphics().setDepth(10000);
     g.fillStyle(0x000000, 0.55).fillRect(0, 0, WIDTH, 46);
     text(this, 16, 23, `${this.level.number}. ${this.level.title}`, 20, { originX: 0 }).setDepth(10001);
-    this.timerText = text(this, 560, 23, '0.0s', 22, { color: COLORS.goldText }).setDepth(10001);
-    this.starText = text(this, 650, 23, '', 22, { color: COLORS.goldText, originX: 0 }).setDepth(10001);
+    this.timerText = text(this, 480, 23, '0.0s', 22, { color: COLORS.goldText }).setDepth(10001);
+    this.starText = text(this, 540, 23, '', 22, { color: COLORS.goldText, originX: 0 }).setDepth(10001);
+    const muteLabel = () => (isMuted() ? 'Sound off' : 'Sound on');
+    const muteBtn = button(this, 703, 23, muteLabel(), () => {
+      toggleMuted();
+      muteBtn.list[2].setText(muteLabel());
+    }, { width: 96, height: 34, size: 14, fill: 0x55596a }).setDepth(10001);
+    this.muteBtn = muteBtn;
     this.hintBtn = button(this, 820, 23, 'Hint (H)', () => this.useHint(), { width: 120, height: 34, size: 17, fill: 0x5b6ea8 }).setDepth(10001);
     button(this, 916, 23, '✕', () => this.scene.start('Title'), { width: 44, height: 34, size: 18, fill: 0x55596a }).setDepth(10001);
   }
@@ -152,7 +161,11 @@ export default class RoomScene extends Phaser.Scene {
 
   buildInput() {
     this.cursors = this.input.keyboard.createCursorKeys();
-    this.keys = this.input.keyboard.addKeys('W,A,S,D,E,F,H,SPACE');
+    this.keys = this.input.keyboard.addKeys('W,A,S,D,E,F,H,M,SPACE');
+    this.input.keyboard.on('keydown-M', () => {
+      toggleMuted();
+      this.muteBtn.list[2].setText(isMuted() ? 'Sound off' : 'Sound on');
+    });
     this.input.keyboard.on('keydown-E', () => this.searchNearest());
     this.input.keyboard.on('keydown-SPACE', () => this.searchNearest());
     this.input.keyboard.on('keydown-F', () => this.patDown());
@@ -241,9 +254,21 @@ export default class RoomScene extends Phaser.Scene {
       } else {
         vx = dx / d;
         vy = dy / d;
+        // Bumped into furniture? Slide along it for a moment instead of pushing into it.
+        const t = body.touching;
+        const bl = body.blocked;
+        if (((t.left || bl.left) && vx < 0) || ((t.right || bl.right) && vx > 0)) {
+          this.slide = { vx: 0, vy: Math.abs(dy) > 2 ? Math.sign(dy) : -1, until: time + 260 };
+        } else if (((t.up || bl.up) && vy < 0) || ((t.down || bl.down) && vy > 0)) {
+          this.slide = { vx: Math.abs(dx) > 2 ? Math.sign(dx) : 1, vy: 0, until: time + 260 };
+        }
+        if (this.slide && time < this.slide.until) {
+          vx = this.slide.vx;
+          vy = this.slide.vy;
+        }
         // stuck on furniture? give up after a moment
         if (d < this.lastProgress.dist - 2) this.lastProgress = { dist: d, at: time };
-        else if (time - this.lastProgress.at > 450) {
+        else if (time - this.lastProgress.at > 700) {
           this.target = null;
           this.pendingSearch = null;
         }
@@ -276,9 +301,14 @@ export default class RoomScene extends Phaser.Scene {
     this.drawBeam();
   }
 
+  /** A point on Josh, given in the 120 x 170 sprite art's coordinates, converted to the screen. */
+  joshPoint({ x, y }) {
+    const dx = (x - JOSH_W / 2) * JOSH_SCALE * (this.josh.flipX ? -1 : 1);
+    return { x: this.josh.x + dx, y: this.josh.y - (JOSH_H - y) * JOSH_SCALE };
+  }
+
   handPoint() {
-    const dx = 41 * JOSH_SCALE * (this.josh.flipX ? -1 : 1);
-    return { x: this.josh.x + dx, y: this.josh.y - 92 * JOSH_SCALE };
+    return this.joshPoint(HAND_SPOT);
   }
 
   drawBeam() {
@@ -315,7 +345,10 @@ export default class RoomScene extends Phaser.Scene {
     if (this.found) return;
     const s = this.nearestSearchable();
     if (s) this.search(s);
-    else this.say("There's nothing to search here. Try getting closer to something.");
+    else {
+      sfx.nope();
+      this.say("There's nothing to search here. Try getting closer to something.");
+    }
   }
 
   search(s) {
@@ -327,11 +360,13 @@ export default class RoomScene extends Phaser.Scene {
     // little rummage wobble
     this.tweens.add({ targets: s.graphics, x: { from: -3, to: 3 }, yoyo: true, repeat: 2, duration: 50, onComplete: () => s.graphics.setX(0) });
     if (s.searched) {
+      sfx.recheck();
       this.say(`You've already checked ${s.item.name}, Josh. Still nothing.`);
       return;
     }
     s.searched = true;
     this.wrong++;
+    sfx.rummage();
     this.say(Phaser.Utils.Array.GetRandom(s.item.lines));
     const tick = text(this, s.visual.right - 6, s.visual.y + 8, '✓', 22, { color: '#7be08a', stroke: '#000', strokeThickness: 4 });
     this.ticks.add(tick);
@@ -339,7 +374,8 @@ export default class RoomScene extends Phaser.Scene {
 
   patDown() {
     if (this.found) return;
-    this.tweens.add({ targets: this.josh, scaleX: JOSH_SCALE * 1.08, scaleY: JOSH_SCALE * 0.94, yoyo: true, duration: 90, repeat: 1 });
+    sfx.pat();
+    this.tweens.add({ targets: this.josh, scaleX: JOSH_DISPLAY * 1.08, scaleY: JOSH_DISPLAY * 0.94, yoyo: true, duration: 90, repeat: 1 });
     if (this.level.hiddenIn === 'josh') {
       this.onFound(null);
       return;
@@ -351,11 +387,13 @@ export default class RoomScene extends Phaser.Scene {
   useHint() {
     if (this.found) return;
     if (this.hintsUsed >= this.level.hints.length) {
+      sfx.nope();
       this.narrate("That's all the hints. You're on your own, Josh.");
       return;
     }
     const line = this.level.hints[this.hintsUsed];
     this.hintsUsed++;
+    sfx.trombone();
     this.narrate(line);
     if (this.hintsUsed === this.level.hints.length) this.showArrow();
     this.updateHud();
@@ -429,6 +467,7 @@ export default class RoomScene extends Phaser.Scene {
     this.arrow?.destroy();
     this.arrowEvent?.remove();
     this.narration?.destroy();
+    sfx.found();
 
     const timeMs = this.elapsed();
     const result = {
@@ -442,7 +481,7 @@ export default class RoomScene extends Phaser.Scene {
     // spotlight moment
     const dim = this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x000000, 0).setDepth(9600);
     this.tweens.add({ targets: dim, fillAlpha: 0.7, duration: 300 });
-    const spot = s ? { x: s.visual.centerX, y: s.visual.centerY } : this.handPoint();
+    const spot = s ? { x: s.visual.centerX, y: s.visual.centerY } : this.joshPoint(this.level.joshSpot || HAND_SPOT);
     if (!s) {
       this.josh.setDepth(9700);
       this.shadow.setDepth(9699);

@@ -1,0 +1,45 @@
+{
+  "id": "level05",
+  "number": 5,
+  "item": "sunglasses",
+  "title": "Josh lost his SUNGLASSES",
+  "room": "The back garden",
+  "roomStyle": "garden",
+  "look": { "hand": "down" },
+  "joshSpot": { "x": 60, "y": 40 },
+  "intro": [
+    "How did I lose it again?",
+    "Barbecue's on, sun's out, and I can't find my sunglasses.",
+    "Weird. It doesn't actually seem THAT bright..."
+  ],
+  "hiddenIn": "josh",
+  "parTimeSec": 30,
+  "maxWrongSearches": 3,
+  "spawn": { "x": 620, "y": 540 },
+  "foundCaption": "They're on your FACE, Josh.\nThey've been on your face the whole game.\nEvery. Single. Level.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... You're looking through them right now.",
+    "They're on your FACE, Josh. The gold aviators. Tap Josh. Or press F."
+  ],
+  "furniture": [
+    { "id": "pool", "type": "pool", "name": "the paddling pool", "x": 400, "y": 474, "w": 190, "h": 92,
+      "lines": ["The paddling pool. A rubber duck and a wasp doing backstroke. No sunglasses."] },
+    { "id": "shed", "type": "shed", "name": "the shed", "x": 124, "y": 224, "w": 150, "h": 86,
+      "lines": ["The shed. A lawnmower you've never used and a spider the size of a hand."] },
+    { "id": "hedge", "type": "hedge", "name": "the hedge", "x": 300, "y": 178, "w": 120, "h": 36,
+      "lines": ["Inside the hedge: a football from 2006, two frisbees and a next-door cat."] },
+    { "id": "bbq", "type": "bbq", "name": "the barbecue", "x": 420, "y": 262, "w": 60, "h": 36,
+      "lines": ["The barbecue. Sausages: black outside, pink inside. Classic. No sunglasses."] },
+    { "id": "flowers", "type": "flowerbed", "name": "the flower bed", "x": 610, "y": 176, "w": 220, "h": 34,
+      "lines": ["The flower bed. You've trampled the begonias. No sunglasses."] },
+    { "id": "gnome", "type": "gnome", "name": "the gnome", "x": 860, "y": 194, "w": 26, "h": 20,
+      "lines": ["The gnome stares back. He knows where they are. He's not saying."] },
+    { "id": "parasol", "type": "parasol", "name": "the garden table", "x": 650, "y": 336, "w": 120, "h": 64,
+      "lines": ["Garden table. A jug of Pimm's that's mostly cucumber now. No sunglasses."] },
+    { "id": "deckchair", "type": "deckchair", "name": "the deckchair", "x": 840, "y": 440, "w": 70, "h": 56,
+      "lines": ["The deckchair. Took you ten minutes to put up. Nothing under it."] },
+    { "id": "bench", "type": "bench", "name": "the bench", "x": 150, "y": 480, "w": 130, "h": 42,
+      "lines": ["The bench. Some bird has been VERY busy. No sunglasses."] }
+  ]
+}

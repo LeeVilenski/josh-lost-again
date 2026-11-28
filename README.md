@@ -21,6 +21,7 @@ npm run dev
 | Search | E / Space | Tap furniture |
 | Pat yourself down | F | Tap Josh |
 | Hint (costs a star) | H | Hint button |
+| Mute | M | Sound button |
 
 ## Deploy (Vercel)
 
@@ -32,7 +33,9 @@ Every push to `main` redeploys. Pull requests get preview URLs.
 
 ## Adding levels
 
-See [docs/LEVELS.md](docs/LEVELS.md). Each level is a single JSON file.
+See [docs/LEVELS.md](docs/LEVELS.md). Each level is a single JSON file. Levels unlock in order; add `?unlock` to the URL to open them all.
+
+The card at the end is in `src/finale.json`: add everyone's names to `from`.
 
 ## Tech
 

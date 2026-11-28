@@ -1,4 +1,5 @@
 import { FONT, COLORS } from './theme.js';
+import { sfx } from './sfx.js';
 
 export function text(scene, x, y, str, size = 24, opts = {}) {
   return scene.add
@@ -40,6 +41,7 @@ export function button(scene, x, y, label, onClick, opts = {}) {
   c.on('pointerout', () => c.setScale(1));
   c.on('pointerdown', (p, lx, ly, e) => {
     e?.stopPropagation?.();
+    sfx.click();
     scene.tweens.add({ targets: c, scale: 0.94, yoyo: true, duration: 70, onComplete: onClick });
   });
   return c;

@@ -4,6 +4,7 @@
   "item": "phone",
   "title": "Josh lost his PHONE",
   "room": "Josh's living room",
+  "roomStyle": "living",
   "dark": true,
   "intro": [
     "How did I lose it again?",

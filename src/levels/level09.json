@@ -1,0 +1,46 @@
+{
+  "id": "level09",
+  "number": 9,
+  "item": "phone (again)",
+  "title": "Josh lost his PHONE (again)",
+  "room": "The local",
+  "roomStyle": "pub",
+  "look": { "hand": "ear" },
+  "joshSpot": { "x": 96, "y": 47 },
+  "intro": [
+    "How did I lose it again?",
+    "Yeah mate... no, I'm at the pub... I've lost my phone again, can you believe it?",
+    "Hang on, I'll have a look. Stay on the line."
+  ],
+  "hiddenIn": "josh",
+  "parTimeSec": 30,
+  "maxWrongSearches": 3,
+  "spawn": { "x": 480, "y": 580 },
+  "foundCaption": "You're ON A CALL on it, Josh.\nIt's on your ear.\nThey can hear all of this, by the way.",
+  "hints": [
+    "Have you tried the obvious places?",
+    "Warmer... Who exactly do you think you're talking to?",
+    "It's on your EAR, Josh. You're on the phone. Tap Josh. Or press F."
+  ],
+  "furniture": [
+    { "id": "bar", "type": "bar", "name": "the bar", "x": 480, "y": 204, "w": 500, "h": 50,
+      "lines": ["The barman: 'No phone, mate. But you do owe me for that round.'"] },
+    { "id": "fruit", "type": "fruitmachine", "name": "the fruit machine", "x": 100, "y": 212, "w": 80, "h": 46,
+      "lines": ["Fruit machine. Two cherries and a lemon. And now you've lost two quid too."] },
+    { "id": "dartboard", "type": "dartboard", "name": "the dartboard", "x": 860, "y": 162, "w": 70, "h": 12,
+      "lines": ["The dartboard. Three darts, none on the board. No phone."] },
+    { "id": "jukebox", "type": "jukebox", "name": "the jukebox", "x": 880, "y": 330, "w": 70, "h": 46,
+      "lines": ["The jukebox. Someone's queued Mr Brightside eleven times. Was it you?"] },
+    { "id": "stool-l", "type": "stool", "name": "the bar stool", "x": 300, "y": 268, "w": 30, "h": 20,
+      "lines": ["Bar stool. It's still warm. No phone."] },
+    { "id": "stool-r", "type": "stool", "x": 660, "y": 268, "w": 30, "h": 20 },
+    { "id": "table-l", "type": "pubtable", "name": "the table", "x": 230, "y": 400, "w": 90, "h": 64,
+      "lines": ["Two pints and a beer mat with a phone number on it. Not your phone."] },
+    { "id": "table-r", "type": "pubtable", "name": "the other table", "x": 730, "y": 400, "w": 90, "h": 64,
+      "lines": ["The quiz team's table. They've got 'Josh?' as an answer to every question."] },
+    { "id": "pool", "type": "pooltable", "name": "the pool table", "x": 480, "y": 476, "w": 220, "h": 90,
+      "lines": ["The pool table. Not in the pockets. You checked all six, to be fair."] },
+    { "id": "coat", "type": "coatrack", "name": "the coat", "x": 90, "y": 560, "w": 40, "h": 20,
+      "lines": ["Your coat. Wallet (fridge-cold), keys (door-warm). No phone."] }
+  ]
+}
