@@ -6,6 +6,7 @@ import { drawRoom, roomExtras, FLOOR_TOP, FLOOR_BOTTOM, WALL_SIDE } from '../lib
 import { joshKey, TEX_SCALE, HAND_SPOT, JOSH_W, JOSH_H } from '../lib/josh-art.js';
 import { sfx, isMuted, toggleMuted } from '../lib/sfx.js';
 import { LEVELS } from '../levels/index.js';
+import { fullRect, centreStage, margins, BLEED } from '../lib/layout.js';
 
 const SPEED = 230;
 const SEARCH_RANGE = 48;
@@ -45,6 +46,8 @@ export default class RoomScene extends Phaser.Scene {
     this.arrow = null;
     this.narration = null;
     this.slide = null;
+    this.roomMarginX = undefined;
+    this.roomObjects = null;
   }
 
   create() {
@@ -54,6 +57,11 @@ export default class RoomScene extends Phaser.Scene {
     this.buildJosh();
     if (this.level.dark) this.buildDarkness();
     this.buildHud();
+    // Wide screens: the walls carry on past the room and the HUD spreads to the screen edges
+    centreStage(this, this.wallColor, (m) => {
+      this.paintRoom(m);
+      this.layoutHud(m);
+    });
     this.buildInput();
     this.startedAt = this.time.now;
   }
@@ -61,9 +69,21 @@ export default class RoomScene extends Phaser.Scene {
   // ---------- Room ----------
 
   drawRoom() {
-    drawRoom(this, this.level.roomStyle || 'living');
+    this.paintRoom(margins(this));
     roomExtras(this, this.level.roomStyle);
-    this.physics.world.setBounds(WALL_SIDE + 4, FLOOR_TOP, WIDTH - (WALL_SIDE + 4) * 2, FLOOR_BOTTOM - FLOOR_TOP);
+  }
+
+  /** (Re)draws the floor and walls, wide enough to fill the screen, and sets where Josh can walk. */
+  paintRoom(m) {
+    if (this.roomMarginX === m.x) return;
+    this.roomMarginX = m.x;
+    this.roomObjects?.forEach((o) => o.destroy());
+    const room = drawRoom(this, this.level.roomStyle || 'living', m.x);
+    this.roomObjects = room.objects;
+    this.wallColor = room.wallColor;
+    this.cameras.main.setBackgroundColor(room.wallColor);
+    const pad = WALL_SIDE + 4;
+    this.physics.world.setBounds(room.left + pad, FLOOR_TOP, room.right - room.left - pad * 2, FLOOR_BOTTOM - FLOOR_TOP);
   }
 
   buildFurniture() {
@@ -119,7 +139,7 @@ export default class RoomScene extends Phaser.Scene {
   }
 
   buildDarkness() {
-    this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x05070f, 0.42).setDepth(8000);
+    fullRect(this, 0x05070f, 0.42).setDepth(8000);
     // Only Josh holding his phone up gets a torch beam
     if ((this.level.look?.hand || 'phone') !== 'phone') return;
     this.beam = this.add.graphics().setDepth(8001).setBlendMode(Phaser.BlendModes.ADD);
@@ -129,8 +149,8 @@ export default class RoomScene extends Phaser.Scene {
 
   buildHud() {
     const g = this.add.graphics().setDepth(10000);
-    g.fillStyle(0x000000, 0.55).fillRect(0, 0, WIDTH, 46);
-    text(this, 16, 23, `${this.level.number}. ${this.level.title}`, 20, { originX: 0 }).setDepth(10001);
+    g.fillStyle(0x000000, 0.55).fillRect(-BLEED, -BLEED, WIDTH + BLEED * 2, BLEED + 46);
+    this.hudTitle = text(this, 16, 23, `${this.level.number}. ${this.level.title}`, 20, { originX: 0 }).setDepth(10001);
     this.timerText = text(this, 480, 23, '0.0s', 22, { color: COLORS.goldText }).setDepth(10001);
     this.starText = text(this, 540, 23, '', 22, { color: COLORS.goldText, originX: 0 }).setDepth(10001);
     const muteLabel = () => (isMuted() ? 'Sound off' : 'Sound on');
@@ -140,7 +160,18 @@ export default class RoomScene extends Phaser.Scene {
     }, { width: 96, height: 34, size: 14, fill: 0x55596a }).setDepth(10001);
     this.muteBtn = muteBtn;
     this.hintBtn = button(this, 820, 23, 'Hint (H)', () => this.useHint(), { width: 120, height: 34, size: 17, fill: 0x5b6ea8 }).setDepth(10001);
-    button(this, 916, 23, '✕', () => this.scene.start('Title'), { width: 44, height: 34, size: 18, fill: 0x55596a }).setDepth(10001);
+    this.closeBtn = button(this, 916, 23, '✕', () => this.scene.start('Title'), { width: 44, height: 34, size: 18, fill: 0x55596a }).setDepth(10001);
+  }
+
+  /** Pushes the HUD out to the screen edges when the screen is wider than the room. */
+  layoutHud(m) {
+    const top = 23 - m.y;
+    this.hudTitle.setPosition(16 - m.x, top);
+    this.timerText.setY(top);
+    this.starText.setY(top);
+    this.muteBtn.setPosition(703 + m.x, top);
+    this.hintBtn.setPosition(820 + m.x, top);
+    this.closeBtn.setPosition(916 + m.x, top);
   }
 
   updateHud() {
@@ -175,7 +206,7 @@ export default class RoomScene extends Phaser.Scene {
     // Tap the floor to walk there
     this.input.on('pointerdown', (p, over) => {
       if (this.found || over.length) return;
-      if (p.y < FLOOR_TOP - 10) return;
+      if (p.worldY < FLOOR_TOP - 10) return;
       this.pendingSearch = null;
       this.setTarget(p.worldX, p.worldY);
     });
@@ -479,7 +510,7 @@ export default class RoomScene extends Phaser.Scene {
     };
 
     // spotlight moment
-    const dim = this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x000000, 0).setDepth(9600);
+    const dim = fullRect(this, 0x000000, 0).setDepth(9600);
     this.tweens.add({ targets: dim, fillAlpha: 0.7, duration: 300 });
     const spot = s ? { x: s.visual.centerX, y: s.visual.centerY } : this.joshPoint(this.level.joshSpot || HAND_SPOT);
     if (!s) {

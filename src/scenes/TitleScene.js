@@ -4,6 +4,7 @@ import { text, button, stars } from '../lib/ui.js';
 import { LEVELS } from '../levels/index.js';
 import { getLevelRecord, isUnlocked } from '../lib/save.js';
 import { isMuted, toggleMuted } from '../lib/sfx.js';
+import { centreStage, BLEED } from '../lib/layout.js';
 import { fullscreenAvailable, toggleFullscreen } from '../lib/fullscreen.js';
 
 const ROTATING = ['PHONE', 'KEYS', 'GLASSES', 'WALLET', 'CAR', 'PASSPORT', 'DIGNITY?'];
@@ -16,9 +17,10 @@ export default class TitleScene extends Phaser.Scene {
   create() {
     // backdrop
     const g = this.add.graphics();
-    g.fillStyle(0x263049, 1).fillRect(0, 0, WIDTH, HEIGHT);
-    for (let i = 0; i < 14; i++) {
-      g.fillStyle(0xffffff, 0.03).fillCircle(Phaser.Math.Between(0, WIDTH), Phaser.Math.Between(0, HEIGHT), Phaser.Math.Between(30, 110));
+    centreStage(this, 0x263049);
+    g.fillStyle(0x263049, 1).fillRect(-BLEED, -BLEED, WIDTH + BLEED * 2, HEIGHT + BLEED * 2);
+    for (let i = 0; i < 22; i++) {
+      g.fillStyle(0xffffff, 0.03).fillCircle(Phaser.Math.Between(-300, WIDTH + 300), Phaser.Math.Between(0, HEIGHT), Phaser.Math.Between(30, 110));
     }
 
     const portrait = this.add.image(200, 340, 'josh-portrait').setScale(0.95);

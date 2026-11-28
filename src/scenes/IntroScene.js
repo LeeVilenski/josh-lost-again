@@ -3,6 +3,7 @@ import { WIDTH, HEIGHT, COLORS } from '../lib/theme.js';
 import { text, speechBubble } from '../lib/ui.js';
 import { LEVELS } from '../levels/index.js';
 import { sfx } from '../lib/sfx.js';
+import { fullRect, centreStage } from '../lib/layout.js';
 
 /** Josh asks "How did I lose it again?", then the title card for the level. */
 export default class IntroScene extends Phaser.Scene {
@@ -20,7 +21,8 @@ export default class IntroScene extends Phaser.Scene {
   }
 
   create() {
-    this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x263049);
+    centreStage(this, 0x263049);
+    fullRect(this, 0x263049);
     text(this, WIDTH / 2, 40, `LEVEL ${this.level.number} · ${this.level.room.toUpperCase()}`, 20, { color: '#8a91a8' });
 
     this.portrait = this.add.image(250, HEIGHT + 200, 'josh-portrait').setScale(1.25);
@@ -81,7 +83,7 @@ export default class IntroScene extends Phaser.Scene {
     this.done = true;
     this.bubble?.destroy();
     this.hint.destroy();
-    const overlay = this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x000000, 0).setDepth(10);
+    const overlay = fullRect(this, 0x000000, 0).setDepth(10);
     this.tweens.add({ targets: overlay, fillAlpha: 0.85, duration: 250 });
     const [before, item] = splitTitle(this.level.title);
     const t1 = text(this, WIDTH / 2, HEIGHT / 2 - 40, before, 44, { stroke: '#000', strokeThickness: 6 }).setDepth(11).setScale(0);

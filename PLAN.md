@@ -87,6 +87,7 @@ Ideas from real life beat made-up ones. Add Josh's actual lost-item stories here
   - The in-game Josh is built as SVG in code (`src/lib/josh-art.js`), so each level can change his look (glasses on head, big backpack, passport pouch, phone at his ear, card on his back).
   - Furniture (`src/lib/furniture.js`) and room backgrounds (`src/lib/rooms.js`) are drawn in code, so new rooms need no image files.
 - **Sound**: synthesised in the browser with the Web Audio API (`src/lib/sfx.js`): rummage, ding, fanfare, sad trombone on hints. No audio files, so no licences to track. Mute with M or the Sound button (remembered).
+- **Screen shape**: designed at 960 × 640, but the canvas stretches to fill any screen (Phaser `EXPAND`). Menus stay centred with their background carried to the edges; rooms get wider (more floor and wall either side), and the HUD moves to the screen corners. See `src/lib/layout.js`.
 - **Scenes**: Boot → Title → Intro → Room → Results → (after the last level) Finale.
 
 ```

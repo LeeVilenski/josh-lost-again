@@ -4,6 +4,7 @@ import { text, button } from '../lib/ui.js';
 import { LEVELS } from '../levels/index.js';
 import { saveResult } from '../lib/save.js';
 import { sfx } from '../lib/sfx.js';
+import { fullRect, centreStage } from '../lib/layout.js';
 
 export default class ResultsScene extends Phaser.Scene {
   constructor() {
@@ -19,7 +20,8 @@ export default class ResultsScene extends Phaser.Scene {
     const { timeMs, wrong, hintsUsed, stars, levelIndex } = this.result;
     const best = saveResult(this.level.id, stars, timeMs);
     this.cameras.main.fadeIn(250);
-    this.add.rectangle(WIDTH / 2, HEIGHT / 2, WIDTH, HEIGHT, 0x263049);
+    centreStage(this, 0x263049);
+    fullRect(this, 0x263049);
 
     const portrait = this.add.image(170, 400, 'josh-portrait').setScale(0.8);
     this.tweens.add({ targets: portrait, angle: { from: -3, to: 3 }, yoyo: true, repeat: -1, duration: 1400, ease: 'Sine.inOut' });
