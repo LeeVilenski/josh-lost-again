@@ -57,7 +57,7 @@ export default class FinaleScene extends Phaser.Scene {
     const portrait = this.add.image(-cw / 2 + 92, -ch / 2 + 100, 'josh-portrait').setScale(0.42);
     const msg = text(this, 40, -24, finale.message, 17, { color: COLORS.ink, bold: false, wrap: cw - 220, lineSpacing: 5 });
     const names = (finale.from || []).join(', ');
-    const sig = text(this, 40, ch / 2 - 56, names ? `Love from ${names} x` : '', 22, { color: COLORS.accentText });
+    const sig = text(this, 40, ch / 2 - 56, names ? `Love from ${names}` : '', 22, { color: COLORS.accentText });
     card.add([g, portrait, msg, sig]);
     this.tweens.add({ targets: card, scaleX: 1, delay: 300, duration: 450, ease: 'Back.out' });
 

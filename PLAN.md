@@ -69,9 +69,9 @@ Best stars and times are saved in the player's browser (localStorage).
 | 7 | Car | Car park: it's the one with the engine running | Car park | ✅ Built |
 | 8 | Passport | Thailand temple: in the pouch round his neck | Temple | ✅ Built |
 | 9 | Phone (again) | He's on a call on it | Pub | ✅ Built |
-| 10 | Finale: "his present" | A card from the lads, taped to his back all night | Party | ✅ Built |
+| 10 | Finale: "his present" | A card from Ed, taped to his back all night | Party | ✅ Built |
 
-Levels unlock one at a time. Finishing Level 10 opens the card from the mates (text in `src/finale.json`). Add `?unlock` to the URL to open every level for testing.
+Levels unlock one at a time. Finishing Level 10 opens the card from Ed (text in `src/finale.json`). Add `?unlock` to the URL to open every level for testing.
 
 Ideas from real life beat made-up ones. Add Josh's actual lost-item stories here as they come up.
 
@@ -95,7 +95,7 @@ src/
   scenes/              Boot, Title, Intro, Room (gameplay), Results, Finale
   levels/              level01–10.json, index.js (level list)
   lib/                 furniture, rooms, josh-art, sfx, UI helpers, save, theme
-  finale.json          the card from the mates
+  finale.json          the card from Ed
 public/assets/         josh-portrait.svg
 ```
 
@@ -120,11 +120,10 @@ public/assets/         josh-portrait.svg
 8. ✅ **Sound**: synthesised in code instead of CC0 files (same effects, nothing to download or credit)
 9. ✅ **Polish**: level unlocking, finale card, phone-sized test in a mobile browser emulator
 10. ⬜ **Real-phone check**: play it through on an actual phone before sharing the link
-11. ⬜ **Personalise**: real lost-item stories, names on the finale card (`src/finale.json`)
+11. ⬜ **Personalise**: real lost-item stories
 
 ## Still to decide
 
 - Real stories of things Josh has lost, and where they turned up (swap them into the level lines)
-- Who signs the finale card? It currently says "Love from The lads x": edit `from` in `src/finale.json`
 - Do mates appear as cameos? (Not built: no other characters yet)
 - Is there a deadline, like a birthday? If so, the party banner and card can say "Happy birthday"
